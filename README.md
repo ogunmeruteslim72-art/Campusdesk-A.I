@@ -1,4 +1,4 @@
-vb# Campusdesk-A.I
+Campusdesk-A.I
 CampusDesk AI is a bilingual (English and Nigerian Pidgin) campus bursary assistance platform developed as a helpdesk prototype for the Federal University of Aderin. The system provides accurate responses to students' bursary-related enquiries using verified and approved bursary notice documents. It incorporates intent classification, evidence-based information retrieval, and context-grounded response generation with appropriate citations. It also includes a safe abstention mechanism to prevent the provision of unsupported information, alongside a simulated voice interaction feature to enhance accessibility and user experience.
 # 1. Project Overview and problem Statement 
 Students often find it difficult to access accurate bursary information due to scattered notices and changing requirements. CampusDesk AI addresses this challenge by providing a bilingual (English and Nigerian Pidgin) question-answering system that retrieves information from approved bursary documents, provides cited responses, and abstains when reliable evidence is unavailable.
