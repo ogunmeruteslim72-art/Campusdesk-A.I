@@ -129,7 +129,61 @@ Prerequisites
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+# 11. Dataset and Source-Document Provenance
 
+# 12. Intent Classification Workflow
+  Intents
+- deadlines
+- eligibility
+- required_documents
+- fees
+  Dataset
+- File: data/processed/intent_dataset.json (CSV export also provided)
+- Total samples: 120 (60 English, 60 Nigerian Pidgin)
+- Balanced by intent/language: 15 EN + 15 PCM per intent (30 per intent)
+- Family-level deterministic split (seed 20260514): 80 train / 20 validation / 20 test
+- Split integrity checks (from data/processed/intent_dataset_report.json): no family overlap, no duplicate texts,          no invalid/missing fields, both languages present in every split.
+  Inference flow
+1. User query is passed to app.classification.baseline.predict_intent() (or the UI orchestrator).
+2. Baseline model predicts one intent label and confidence.
+3. Predicted intent is passed to retrieval for intent-aware ranking.
+# 13. TF-IDF Baseline Configuration and Actual Metrics
+Baseline model
+- Type: TF-IDF + Logistic Regression (scikit-learn)
+- Artifact path: models/classifiers/tfidf_logistic_regression/
+- Config highlights (config.json / metadata.json):
+  Vectorizer: FeatureUnion(word_tfidf + char_wb_tfidf)
+  Word n-grams: (1, 2)
+  Char n-grams: (3, 5) (char_wb)
+  Classifier: LogisticRegression (alpha/C=1.0, max_iter=1000, random_seed=42)
+  Selection metric: validation macro-F1 then accuracy
+  Actual baseline results (from data/evaluation/baseline_metrics.json)
+- Validation (20 samples): Accuracy 1.0000, Macro-F1 1.0000
+- Test (20 samples): Accuracy 0.7500, Macro-F1 0.7189
+  Per-intent test metrics:
+  Intent	Precision	Recall	F1	Support
+  deadlines	1.0000	0.5000	0.6667	4
+  eligibility	0.6250	0.8333	0.7143	6
+  required_documents	0.6667	0.5000	0.5714	4
+  fees	0.8571	1.0000	0.9231	6
+  Test language breakdown (descriptive only; small sample):
+- EN: Accuracy 0.8000, Macro-F1 0.7708 (n=10)
+- PCM: Accuracy 0.7000, Macro-F1 0.6726 (n=10)
+  Interpretation note: The dataset is small and the test split is only 20 samples; metrics are reported as measured but    should not be over-interpreted as production performance.
+# 14. Hugging Face Training Workflow and Actual Execution Status
+Prepared workflow (in repo)
+- Script: scripts/train_hf_transformer.py
+- Workflow/config wrapper: app/classification/hf_classifier.py
+- Model identifier: distilbert-base-uncased
+- Intended training settings (from workflow): lr 2e-5, batch size 8, epochs 3, max length 128, seed 42, metric macro_f1
+Actual execution status
+- Not executed locally in this environment.
+- No Hugging Face fine-tuned checkpoint was produced locally.
+- Reason: offline container constraints / no local PyTorch+Transformers GPU execution in this workspace.
+  How to run (Colab/GPU)
+  pip install torch transformers datasets accelerate scikit-learn joblib pypdf pytest
+PYTHONPATH=. python scripts/train_hf_transformer.py
+The workflow script generates/runs the HF training flow defined in app/classification/hf_classifier.py and is intended to save a fine-tuned model under models/classifiers/huggingface_transformer/ when executed in a compatible environment.
 # 15. Retrieval and Top-Three Evidence Selection
 - Retrieval implementation: app/retrieval/engine.py
 - Input: user query (+ optional detected intent)
