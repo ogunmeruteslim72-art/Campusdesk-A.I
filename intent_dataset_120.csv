@@ -1,0 +1,121 @@
+question,intent,language,family_id
+When does the bursary application close?,deadline,English,DEA-01
+When dem go close bursary application?,deadline,Nigerian Pidgin,DEA-01
+What is the final date to apply?,deadline,English,DEA-02
+Wetin be the last day to apply?,deadline,Nigerian Pidgin,DEA-02
+Can I submit my form on 12 June?,deadline,English,DEA-03
+I fit submit my form on 12 June?,deadline,Nigerian Pidgin,DEA-03
+Has the application deadline passed?,deadline,English,DEA-04
+Deadline don pass?,deadline,Nigerian Pidgin,DEA-04
+Which date should I submit before?,deadline,English,DEA-05
+Which date I suppose submit before?,deadline,Nigerian Pidgin,DEA-05
+Is 10 June the closing date?,deadline,English,DEA-06
+Na 10 June be the closing date?,deadline,Nigerian Pidgin,DEA-06
+When will applications stop?,deadline,English,DEA-07
+When dem go stop application?,deadline,Nigerian Pidgin,DEA-07
+What day is the last day for submission?,deadline,English,DEA-08
+Which day be the last day to submit?,deadline,Nigerian Pidgin,DEA-08
+Can I apply after the closing date?,deadline,English,DEA-09
+I fit apply after closing date?,deadline,Nigerian Pidgin,DEA-09
+Please tell me the bursary deadline.,deadline,English,DEA-10
+Abeg tell me bursary deadline.,deadline,Nigerian Pidgin,DEA-10
+When is the application period ending?,deadline,English,DEA-11
+When application period go end?,deadline,Nigerian Pidgin,DEA-11
+Do I still have time to apply on 9 June?,deadline,English,DEA-12
+I still get time to apply on 9 June?,deadline,Nigerian Pidgin,DEA-12
+Has the school changed the deadline?,deadline,English,DEA-13
+School don change deadline?,deadline,Nigerian Pidgin,DEA-13
+What is the updated closing date?,deadline,English,DEA-14
+Wetin be the new closing date?,deadline,Nigerian Pidgin,DEA-14
+Is the deadline 14 June or 10 June?,deadline,English,DEA-15
+Deadline na 14 June or 10 June?,deadline,Nigerian Pidgin,DEA-15
+Who is eligible for this bursary?,eligibility,English,ELI-01
+Who fit collect this bursary?,eligibility,Nigerian Pidgin,ELI-01
+Am I qualified to apply?,eligibility,English,ELI-02
+I qualify to apply?,eligibility,Nigerian Pidgin,ELI-02
+Must I be a registered student?,eligibility,English,ELI-03
+I must be registered student?,eligibility,Nigerian Pidgin,ELI-03
+Can a first semester student apply?,eligibility,English,ELI-04
+Person wey dey first semester fit apply?,eligibility,Nigerian Pidgin,ELI-04
+Are suspended students eligible?,eligibility,English,ELI-05
+Student wey dem suspend fit apply?,eligibility,Nigerian Pidgin,ELI-05
+Is there a minimum CGPA requirement?,eligibility,English,ELI-06
+Dem get minimum CGPA requirement?,eligibility,Nigerian Pidgin,ELI-06
+What are the eligibility conditions?,eligibility,English,ELI-07
+Wetin be the conditions to qualify?,eligibility,Nigerian Pidgin,ELI-07
+Can any student apply?,eligibility,English,ELI-08
+Any student fit apply?,eligibility,Nigerian Pidgin,ELI-08
+Do I need to complete one semester first?,eligibility,English,ELI-09
+I need finish one semester first?,eligibility,Nigerian Pidgin,ELI-09
+Who can receive the student support bursary?,eligibility,English,ELI-10
+Who fit get the student support bursary?,eligibility,Nigerian Pidgin,ELI-10
+Does my registration status matter?,eligibility,English,ELI-11
+My registration status matter?,eligibility,Nigerian Pidgin,ELI-11
+Can an unregistered person apply?,eligibility,English,ELI-12
+Person wey no register fit apply?,eligibility,Nigerian Pidgin,ELI-12
+Am I eligible if I am on academic suspension?,eligibility,English,ELI-13
+I fit apply if dem suspend me academically?,eligibility,Nigerian Pidgin,ELI-13
+What type of student qualifies?,eligibility,English,ELI-14
+Which kind student qualify?,eligibility,Nigerian Pidgin,ELI-14
+Are only current students allowed to apply?,eligibility,English,ELI-15
+Na current students dem allow make dem apply?,eligibility,Nigerian Pidgin,ELI-15
+Which documents must I attach?,documents,English,DOC-01
+Which documents I go attach?,documents,Nigerian Pidgin,DOC-01
+What papers are required for the application?,documents,English,DOC-02
+Which papers dem need for application?,documents,Nigerian Pidgin,DOC-02
+Do I need my student ID?,documents,English,DOC-03
+I need my student ID?,documents,Nigerian Pidgin,DOC-03
+Should I include my fee receipt?,documents,English,DOC-04
+Make I add my fee receipt?,documents,Nigerian Pidgin,DOC-04
+What do I need to submit with the form?,documents,English,DOC-05
+Wetin I go submit with the form?,documents,Nigerian Pidgin,DOC-05
+Is a passport photograph required?,documents,English,DOC-06
+Dem need passport photograph?,documents,Nigerian Pidgin,DOC-06
+Do I need a guarantor letter?,documents,English,DOC-07
+I need guarantor letter?,documents,Nigerian Pidgin,DOC-07
+Which supporting documents are needed?,documents,English,DOC-08
+Which supporting documents dem need?,documents,Nigerian Pidgin,DOC-08
+Must I attach proof of school fees?,documents,English,DOC-09
+I must attach proof of school fees?,documents,Nigerian Pidgin,DOC-09
+Can I apply with only my student ID?,documents,English,DOC-10
+I fit apply with only my student ID?,documents,Nigerian Pidgin,DOC-10
+Is the current semester receipt required?,documents,English,DOC-11
+Dem require current semester receipt?,documents,Nigerian Pidgin,DOC-11
+What identification should I provide?,documents,English,DOC-12
+Which identification I suppose provide?,documents,Nigerian Pidgin,DOC-12
+Do I need to upload my bank details?,documents,English,DOC-13
+I need upload my bank details?,documents,Nigerian Pidgin,DOC-13
+List the documents for the bursary.,documents,English,DOC-14
+List the documents for the bursary abeg.,documents,Nigerian Pidgin,DOC-14
+What attachments should go with my application?,documents,English,DOC-15
+Which attachments I go put with my application?,documents,Nigerian Pidgin,DOC-15
+How much is the application fee?,fees,English,FEE-01
+How much be the application fee?,fees,Nigerian Pidgin,FEE-01
+Do I have to pay to apply?,fees,English,FEE-02
+I must pay before I apply?,fees,Nigerian Pidgin,FEE-02
+Is the bursary application free?,fees,English,FEE-03
+Bursary application free?,fees,Nigerian Pidgin,FEE-03
+What amount should I pay?,fees,English,FEE-04
+Wetin be the amount wey I go pay?,fees,Nigerian Pidgin,FEE-04
+Are there any processing charges?,fees,English,FEE-05
+Any processing money dey?,fees,Nigerian Pidgin,FEE-05
+Do applicants pay an application charge?,fees,English,FEE-06
+People wey apply dey pay application charge?,fees,Nigerian Pidgin,FEE-06
+Is there a fee for submitting the form?,fees,English,FEE-07
+Dem collect money to submit form?,fees,Nigerian Pidgin,FEE-07
+How much does registration cost?,fees,English,FEE-08
+How much registration cost?,fees,Nigerian Pidgin,FEE-08
+Should I pay an agent?,fees,English,FEE-09
+Make I pay agent?,fees,Nigerian Pidgin,FEE-09
+Is payment required for this bursary?,fees,English,FEE-10
+Dem need payment for this bursary?,fees,Nigerian Pidgin,FEE-10
+What is the cost of applying?,fees,English,FEE-11
+Wetin be the cost to apply?,fees,Nigerian Pidgin,FEE-11
+Do I need to make any payment?,fees,English,FEE-12
+I need make any payment?,fees,Nigerian Pidgin,FEE-12
+Are application fees refundable?,fees,English,FEE-13
+Dem dey refund application fee?,fees,Nigerian Pidgin,FEE-13
+Can I submit without paying?,fees,English,FEE-14
+I fit submit without paying?,fees,Nigerian Pidgin,FEE-14
+Where do I pay the bursary fee?,fees,English,FEE-15
+Where I go pay bursary fee?,fees,Nigerian Pidgin,FEE-15
