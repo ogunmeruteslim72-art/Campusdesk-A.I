@@ -129,8 +129,40 @@ Prerequisites
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-# 11. Dataset and Source-Document Provenance
+Notes:
+- The baseline classifier, retrieval, generation, tests, and E2E evaluation run with the packages in requirements.txt.
+- Hugging Face transformer training requires additional packages (torch, transformers, datasets, accelerate) and a GPU/Colab environment (see Section 14).
+# 10. Application Launch Instructions
+This repository currently provides a programmatic/orchestrator interface (no production web server). Run commands from the repository root.
+Run the end-to-end orchestrator (Python)
+PYTHONPATH=. python - <<'PY'
+from app.ui.interface import CampusDeskUI
 
+ui = CampusDeskUI()
+result = ui.process_query("When is the bursary application deadline?", include_audio=False)
+print(result["generation"]["response"])
+print(result["generation"]["citations"])
+PY
+Run ingestion pipeline (regenerate processed artifacts)
+PYTHONPATH=. python -m app.ingestion.pipeline
+Run end-to-end evaluation
+PYTHONPATH=. python app/evaluation/e2e_eval.py
+# 11. Dataset and Source-Document Provenance
+Source documents
+- BUR-001.pdf — Bursary Eligibility Criteria and Requirements (v1.0, 2024-09-01)
+- BUR-002.pdf — Bursary Application Deadline and Submission Guidelines (v1.0, 2024-09-30)
+- BUR-003.pdf — Bursary Fees, Payment Instructions and Refund Policy (v1.0, 2024-09-01)
+- BUR-004.csv — Bursary Application Document Checklist (v1.1, 2024-10-15)
+- BUR-005.pdf — Amended Bursary Eligibility Criteria (v2.0, 2025-02-01; partial amendment of BUR-001)
+- BUR-006.pdf — Bilingual Bursary Application Guidelines (English & Nigerian Pidgin) (v1.0, 2024-11-01)
+- BUR-007.pdf — Bursary Selection Committee Decision Timeline (v1.0, 2024-09-01)
+- BUR-008.pdf — Bursary Recipient Handbook 2024/25 (v1.2, 2024-10-01)
+  Provenance manifest
+- Authoritative provenance is recorded in data/manifests/bursary_source_manifest.json.
+- Manifest fields include document ID/title, filename/format, version, publication date, issuing authority, reuse          permission, source status, and amendment relationship.
+- Issuing authority (per manifest): Federal University of Aderin, Bursary Office.
+- Reuse permission (per manifest): Reusable with attribution.
+  Provenance note: The manifest marks these as reusable synthetic bursary documents for the project corpus. They should not be described as official university publications or student-authored notices.
 # 12. Intent Classification Workflow
   Intents
 - deadlines
@@ -190,7 +222,7 @@ The workflow script generates/runs the HF training flow defined in app/classific
 - Corpus: data/processed/passages.json (chunked passages with document/section metadata)
 - Method: lexical overlap scoring with intent-aware boosts and document/section heuristics
 - Output: top-k passages (default k=3), evidence trace, applied amendment IDs, and sufficient_evidence flag
-  The retriever returns passage metadata (document ID/title, section, page range, source filename, amendment relationship) to support citation and auditability.
+  The retriever returns passage metadata (document ID/title, section, page range, source filename,                         amendment relationship) to support citation and auditability.
 # 16. Amendment Handling and Cross-Document Retrieval
 - Source amendment relationship is declared in data/manifests/bursary_source_manifest.json:
    BUR-005 is a partial_amendment_of BUR-001 (effective 2025-02-01).
