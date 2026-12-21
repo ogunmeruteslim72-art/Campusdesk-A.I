@@ -45,6 +45,7 @@ The system also includes:
 - Hugging Face transformer classification workflow.
 - Automated testing and evaluation framework.
 # 5. Architecture Diagramm (Mermaid) 
+```Bash
 flowchart TD
     A[Student] --> B[Text or Voice Input]
     B -->|Voice path| C[Speech-to-Text]
@@ -65,8 +66,9 @@ flowchart TD
     O -. validates .-> E
     O -. validates .-> G
     O -. validates .-> H
+    ```
 # 6. Major Architecture Components
-- app/ingestion/: Extracts text from PDFs/CSV (extractor.py), normalizes content (parser.py), builds passage records (passage_builder.py), and runs the ingestion pipeline (pipeline.py).
+- app/ingestion : Extracts text from PDFs/CSV (extractor.py), normalizes content (parser.py), builds passage records (passage_builder.py), and runs the ingestion pipeline (pipeline.py).
 - data/manifests/bursary_source_manifest.json: Source-of-truth provenance manifest (document IDs, versions, authority, dates, amendment relationships, reuse permissions).
 - data/processed/: Normalized documents, chunked passages, and the labelled intent dataset/split report used by retrieval and classification.
 - app/classification/baseline.py: TF-IDF + Logistic Regression baseline intent classifier with train/select/evaluate/load/predict utilities.
@@ -92,6 +94,7 @@ Model identifiers
 Optional (for HF training only, not required for baseline/tests)
 - torch, transformers, datasets, accelerate (Colab/GPU environment)
 # 8. Repository Structure
+```Bash
 .
 ├── README.md
 ├── FINAL_ACCEPTANCE_REPORT.md
@@ -126,3 +129,7 @@ Prerequisites
 
 - Python 3.10+ (3.12 recommended)
 - pip and venv
+```Bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
