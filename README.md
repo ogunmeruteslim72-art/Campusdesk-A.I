@@ -129,9 +129,17 @@ Prerequisites
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+
+# 15. Retrieval and Top-Three Evidence Selection
+- Retrieval implementation: app/retrieval/engine.py
+- Input: user query (+ optional detected intent)
+- Corpus: data/processed/passages.json (chunked passages with document/section metadata)
+- Method: lexical overlap scoring with intent-aware boosts and document/section heuristics
+- Output: top-k passages (default k=3), evidence trace, applied amendment IDs, and sufficient_evidence flag
+  The retriever returns passage metadata (document ID/title, section, page range, source filename, amendment relationship) to support citation and auditability.
 # 16. Amendment Handling and Cross-Document Retrieval
 - Source amendment relationship is declared in data/manifests/bursary_source_manifest.json:
-   ## BUR-005 is a partial_amendment_of BUR-001 (effective 2025-02-01).
+   BUR-005 is a partial_amendment_of BUR-001 (effective 2025-02-01).
 - Retrieval applies amendment-aware filtering/ranking so amended eligibility/CGPA guidance is prioritized over superseded BUR-001 guidance for overlapping sections.
 - Retrieval still preserves non-conflicting information and can surface evidence across multiple documents (cross-document retrieval) when relevant.
 # 17. Grounded Answer Generation, Citations and Abstention
