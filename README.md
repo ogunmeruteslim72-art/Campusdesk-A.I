@@ -1,4 +1,4 @@
-# Campusdesk-A.I
+vb# Campusdesk-A.I
 CampusDesk AI is a bilingual (English and Nigerian Pidgin) campus bursary assistance platform developed as a helpdesk prototype for the Federal University of Aderin. The system provides accurate responses to students' bursary-related enquiries using verified and approved bursary notice documents. It incorporates intent classification, evidence-based information retrieval, and context-grounded response generation with appropriate citations. It also includes a safe abstention mechanism to prevent the provision of unsupported information, alongside a simulated voice interaction feature to enhance accessibility and user experience.
 # 1. Project Overview and problem Statement 
 Students often find it difficult to access accurate bursary information due to scattered notices and changing requirements. CampusDesk AI addresses this challenge by providing a bilingual (English and Nigerian Pidgin) question-answering system that retrieves information from approved bursary documents, provides cited responses, and abstains when reliable evidence is unavailable.
@@ -21,7 +21,7 @@ Intended users
 - Machine Learning Classification: Implements TF-IDF and Logistic Regression with a trained model checkpoint.
 - Transformer Fine-Tuning: Provides a DistilBERT training workflow for Google Colab and GPU execution.
 - Evidence-Based Retrieval: Retrieves relevant information from approved bursary documents and prioritises recent amendments.
-- Bilingual Response Generation: Provides answers in English and Nigerian Pidgin with supporting citations.
+- Bilingual R. nesponse Generation: Provides answers in English and Nigerian Pidgin with supporting citations.
 - Safe Abstention: Avoids providing answers when sufficient supporting information is unavailable.
 - Simulated Voice Interaction: Supports speech-to-text and text-to-speech workflows for offline testing.
 - System Integration: Combines classification, retrieval, response generation, and voice functionality through the CampusDeskUI orchestrator.
@@ -45,7 +45,6 @@ The system also includes:
 - Hugging Face transformer classification workflow.
 - Automated testing and evaluation framework.
 # 5. Architecture Diagramm (Mermaid) 
-```Bash
 flowchart TD
     A[Student] --> B[Text or Voice Input]
     B -->|Voice path| C[Speech-to-Text]
@@ -66,7 +65,6 @@ flowchart TD
     O -. validates .-> E
     O -. validates .-> G
     O -. validates .-> H
-    ```
 # 6. Major Architecture Components
 - app/ingestion : Extracts text from PDFs/CSV (extractor.py), normalizes content (parser.py), builds passage records (passage_builder.py), and runs the ingestion pipeline (pipeline.py).
 - data/manifests/bursary_source_manifest.json: Source-of-truth provenance manifest (document IDs, versions, authority, dates, amendment relationships, reuse permissions).
@@ -94,7 +92,6 @@ Model identifiers
 Optional (for HF training only, not required for baseline/tests)
 - torch, transformers, datasets, accelerate (Colab/GPU environment)
 # 8. Repository Structure
-```Bash
 .
 ├── README.md
 ├── FINAL_ACCEPTANCE_REPORT.md
@@ -129,7 +126,17 @@ Prerequisites
 
 - Python 3.10+ (3.12 recommended)
 - pip and venv
-```Bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+# 25. Example Questions and Demonstration Workflow
+Example questions (English)
+- "What are the eligibility requirements for applying for a bursary?"
+- "When does the bursary application portal close?"
+- "What supporting documents are required for a successful bursary application?"
+- "How can applicants check the status of their bursary applications?"
+Example questions (Nigerian Pidgin)
+Wetin person need to qualify for bursary?
+When bursary application go close?
+Which documents person need to submit for bursary application?
+How person go take check the status of e bursary application?"
