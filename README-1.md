@@ -1,6 +1,6 @@
 # CampusDesk AI
 
-CampusDesk AI is a bilingual (English and Nigerian Pidgin) campus bursary assistance platform developed as a helpdesk prototype for the fictional Federal University of Aderin. The system provides responses to students' bursary-related enquiries using project bursary notice documents. It combines intent classification, evidence-based information retrieval, and context-grounded response generation with citations and safe abstention. It also includes a simulated voice workflow for accessibility testing.
+Campusdesk AI is a bilingual (English and Nigerian Pidgin) campus bursary assistance platform developed as a helpdesk prototype for the fictional Federal University of Aderin. The system provides responses to students' bursary-related enquiries using project bursary notice documents. It combines intent classification, evidence-based information retrieval, and context-grounded response generation with citations and safe abstention. It also includes a simulated voice workflow for accessibility testing.
 
 > **Project status:** This README documents the intended design and the implementation status reported for the repository. Features marked as prepared, simulated, or outstanding must not be presented as fully implemented or production-ready.
 
