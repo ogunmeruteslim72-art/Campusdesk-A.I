@@ -129,6 +129,80 @@ Prerequisites
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+# 16. Amendment Handling and Cross-Document Retrieval
+- Source amendment relationship is declared in data/manifests/bursary_source_manifest.json:
+   ## BUR-005 is a partial_amendment_of BUR-001 (effective 2025-02-01).
+- Retrieval applies amendment-aware filtering/ranking so amended eligibility/CGPA guidance is prioritized over superseded BUR-001 guidance for overlapping sections.
+- Retrieval still preserves non-conflicting information and can surface evidence across multiple documents (cross-document retrieval) when relevant.
+# 17. Grounded Answer Generation, Citations and Abstention
+- Generation implementation: app/generation/generator.py
+- The generator uses retrieved passages (not free-form hallucinated facts) to compose a response.
+- Responses include citations to source documents/sections (evidence-backed output).
+- If retrieval evidence is insufficient, the system abstains with a safe fallback message asking the user to consult official channels.
+This behavior is covered by automated tests (including abstention and amendment-aware generation cases).
+# 18. English and Nigerian Pidgin Support
+- Query language is detected with lightweight heuristics (EN/PCM).
+- Generation supports both English (en) and Nigerian Pidgin (pcm) responses.
+- The intent dataset includes parallel EN/PCM examples for the same family scenarios.
+- End-to-end evaluation includes bilingual scenario pairs (English + Pidgin).
+# 19. Voice Input, Transcription and Editable Transcript Workflow
+- Voice implementation: app/voice/audio.py (simulated wrappers for offline/local testing)
+- STT (speech-to-text): transcribe_audio(...) accepts a transcript or audio path and returns transcript/confidence metadata (simulated).
+- Editable transcript workflow: the UI/orchestrator accepts text queries (process_query(query=...)), so a transcribed transcript can be reviewed/edited by the user before submission.
+- TTS (text-to-speech): synthesize_speech(...) returns audio metadata (format/duration/status) for a generated response.
+No production ASR/TTS model is bundled; voice components are interface-level/simulated for reproducible offline testing.
+# 20. Evaluation Methodology and Actual Results
+Automated tests
+- Command: PYTHONPATH=. python -m pytest
+- Result (verified): 55 passed
+End-to-end bilingual evaluation
+- Script: app/evaluation/e2e_eval.py
+- Report: data/evaluation/e2e_evaluation_report.json
+- Scenario set: 12 bilingual scenario pairs (24 prompts) + 4 voice test records
+Actual E2E metrics (from report):
+- Retrieval recall@3: 79.17% (19/24)
+- Supported answers: 83.33% (20/24)
+- Bilingual consistency: verified across EN and PCM prompts
+- Unknown handling: abstention path tested/verified
+  The E2E report also records fragile/failure cases (e.g., some retrieval misses on specific prompts) for transparency.
+# 21. Test Execution Instructions
+Run all tests from the repository root:
+PYTHONPATH=. python -m pytest
+Run specific test modules (examples):
+PYTHONPATH=. python -m pytest tests/test_retrieval.py
+PYTHONPATH=. python -m pytest tests/test_generation.py
+# 22. Privacy and Data-Handling Considerations
+- The repository uses a project bursary corpus and a synthetic labelled intent dataset; no real student personal records are included.
+- Queries are processed locally by the code in this repository; no external API calls are required for the baseline/tests.
+- Voice STT/TTS in this repo are simulated wrappers; no audio is sent to third-party services by default.
+- Do not commit secrets (.env is ignored) or real personal data into the corpus or logs.
+- Source reuse permissions are tracked in
+  data/manifests/bursary_source_manifest.json.
+# 23. Known Limitations and Outstanding Work
+- No baseline training notebook (.ipynb) is included (none exists in the current repo/original archive). Training is documented via scripts/artifacts.
+- Hugging Face transformer training workflow is prepared but not executed locally; no HF checkpoint is included.
+- TF-IDF baseline is the only trained classifier checkpoint included.
+- Voice STT/TTS are simulated/offline wrappers, not production ASR/TTS integrations.
+- E2E retrieval recall@3 is 79.17% (19/24), so some prompts still miss top-3 evidence.
+- The technical report is intentionally excluded from the submission package pending user-authored writing.
+- No deployed web UI/API is included; interaction is via Python orchestrator/scripts.
+# 24. Reproducibility Instructions
+From a clean environment:
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Run tests
+PYTHONPATH=. python -m pytest
+
+# Run end-to-end evaluation (regenerates data/evaluation/e2e_evaluation_report.json)
+PYTHONPATH=. python app/evaluation/e2e_eval.py
+
+# (Optional) Re-run ingestion pipeline
+PYTHONPATH=. python -m app.ingestion.pipeline
+Expected verified outcomes (this workspace):
+- Pytest: 55 passed
+- E2E: search total_prompts=24, retrieval_recall_at_3_percentage=79.17, supported_answers_percentage=83.33
 # 25. Example Questions and Demonstration Workflow
 Example questions (English)
 - "What are the eligibility requirements for applying for a bursary?"
@@ -136,7 +210,27 @@ Example questions (English)
 - "What supporting documents are required for a successful bursary application?"
 - "How can applicants check the status of their bursary applications?"
 Example questions (Nigerian Pidgin)
-Wetin person need to qualify for bursary?
-When bursary application go close?
-Which documents person need to submit for bursary application?
-How person go take check the status of e bursary application?"
+- "Wetin person need to qualify for bursary?"
+- "When bursary application go close?"
+- "Which documents person need to submit for bursary application?"
+- "How person go take check the status of e bursary application?"
+PYTHONPATH=. python - <<'PY'
+from app.ui.interface import CampusDeskUI
+
+ui = CampusDeskUI()
+queries = [
+    "What are eligibility requirements for applying for a bursary?",
+    "Wetin person need to qualify for bursary?",
+    "What supporting documens are required for a successful bursary application?",
+]
+for q in queries:
+    r = ui.process_query(q)
+    g = r["generation"]
+    print("---")
+    print(q)
+    print("Intent:", r["intent"])
+    print("Lang:", g["language"])
+    print("Answer:", g["response"])
+    print("Citations:", g["citations"])
+PY
+For a voice-style demo (simulated), pass a transcript to transcribe_audio(...) or call process_query(..., include_audio=True) to receive TTS metadata alongside the grounded answer.
